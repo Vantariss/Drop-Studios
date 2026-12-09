@@ -24,7 +24,7 @@ export const botConfig = {
     activities: [
       {
         name: "Custom Status", // required by Discord API, not shown in the client
-        state: "stalking",     // this is what people actually see
+        state: "💎 Beyond the ordinary.",     // this is what people actually see
         type: 4,               // Custom
       },
     ],
@@ -93,14 +93,14 @@ export const botConfig = {
   embeds: {
     colors: {
       // Main brand colors.
-      primary: "#336699",
+      primary: "#0099FF",
       secondary: "#2F3136",
 
       // Standard status colors for success/error/warning/info messages.
-      success: "#57F287",
+      success: "#0099FF",
       error: "#ED4245",
       warning: "#FEE75C",
-      info: "#3498DB",
+      info: "#0099FF",
 
       // Neutral utility colors.
       light: "#FFFFFF",
@@ -117,18 +117,18 @@ export const botConfig = {
 
       // Feature-specific colors.
       giveaway: {
-        active: "#57F287",
+        active: "#0099FF",
         ended: "#ED4245",
       },
       ticket: {
-        open: "#57F287",
+        open: "#0099FF",
         claimed: "#FAA61A",
         closed: "#ED4245",
         pending: "#99AAB5",
       },
       economy: "#F1C40F",
       birthday: "#E91E63",
-      moderation: "#9B59B6",
+      moderation: "#0099FF",
 
       // Ticket priority color mapping.
       priority: {
@@ -141,7 +141,7 @@ export const botConfig = {
     },
     footer: {
       // Default footer text used in bot embeds.
-      text: "Titan Bot",
+      text: "DROP STUDIOS • Powered by DROPPY",
       // Footer icon URL (null = no icon).
       icon: null,
     },
