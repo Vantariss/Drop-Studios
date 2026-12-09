@@ -1,6 +1,5 @@
-import { Events } from "discord.js";
+import { Events, ActivityType } from "discord.js";
 import { logger, startupLog } from "../utils/logger.js";
-import config from "../config/application.js";
 import { reconcileReactionRoleMessages } from "../services/reactionRoleService.js";
 import { reconcileTicketPanels, reconcileVerificationPanels, reconcileReactionRolePanelHealth } from "../services/panelHealthService.js";
 import { reconcileLevelRoles } from "../services/leveling/levelRoleSyncService.js";
@@ -12,7 +11,17 @@ export default {
 
   async execute(client) {
     try {
-      client.user.setPresence(config.bot.presence);
+
+      // DROPPY Custom Presence
+      client.user.setPresence({
+        activities: [
+          {
+            name: "over DROP Studios 💙",
+            type: ActivityType.Watching
+          }
+        ],
+        status: "online"
+      });
 
       startupLog(`Ready! Logged in as ${client.user.tag}`);
       startupLog(`Serving ${client.guilds.cache.size} guild(s)`);
@@ -46,6 +55,7 @@ export default {
       startupLog(
         `Level role sync: scanned ${levelRoleSummary.scannedGuilds} guilds, pruned ${levelRoleSummary.prunedRewardEntries} stale rewards, re-awarded ${levelRoleSummary.rolesReAwarded} roles, errors ${levelRoleSummary.errors}`
       );
+
     } catch (error) {
       logger.error("Error in ready event:", error);
     }
